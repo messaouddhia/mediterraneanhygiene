@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Immobilier Salma — Location, vente et gestion immobilière</title>
+<meta name="description" content="Location, vente et gestion immobilière. +216 26 607 037">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600&family=Tajawal:wght@400;700&display=swap">
+<style>
+:root{--ink:#191614;--gold:#b8963e;--deep:#7a5f22;--bg:#fcf9f4;--head:#f2eeea}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0 0 12px}
+[dir=rtl] *{font-family:Tajawal,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--head);border-bottom:2px solid var(--gold);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:6px 5%}
+header img{height:64px;display:block}nav a{color:inherit;text-decoration:none;margin-inline-end:14px}
+button,.btn{font:inherit;cursor:pointer;border:1px solid var(--gold);background:none;border-radius:8px;padding:6px 12px;color:inherit;text-decoration:none;display:inline-block}
+.gold{background:var(--gold);color:var(--ink);font-weight:600;padding:12px 22px}button[aria-pressed=true]{background:var(--gold)}
+section{padding:56px max(5%,calc((100% - 1100px)/2))}.dark{background:var(--ink);color:#fcf9f4}
+.hero{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:center}.hero h1{font-size:clamp(2.2rem,6vw,3.4rem)}
+img.photo{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:12px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:24px}
+.card{background:#fff;color:var(--ink);border:1px solid #e5ddd0;border-radius:12px;padding:18px}
+form{display:grid;gap:12px;max-width:520px}input,select{font:inherit;padding:12px;border-radius:8px;border:0;text-align:start}
+footer{background:var(--head);padding:28px 5%;text-align:center}
+</style></head><body>
+<header><a href="#top"><img src="logo.png" alt="Immobilier Salma"></a>
+<nav><a href="#properties" data-t="nav.properties"></a><a href="#services" data-t="nav.services"></a><a href="#about" data-t="nav.about"></a><a href="#contact" data-t="nav.contact"></a></nav>
+<div><button data-l="fr">FR</button> <button data-l="en">EN</button> <button data-l="ar">عربي</button></div></header>
+<section class="dark hero" id="top"><div><h1><span data-t="hero.title1"></span><br><span data-t="hero.title2" style="color:var(--gold)"></span></h1><p data-t="hero.sub"></p>
+<a class="btn gold" href="tel:+21626607037"><span data-t="hero.call"></span> <bdi dir="ltr">+216 26 607 037</bdi></a></div><img class="photo" src="villa.jpg" alt=""></section>
+<section id="properties"><h2 data-t="properties.title"></h2><p data-t="properties.sub"></p><div class="grid" id="props"></div></section>
+<section id="services" style="background:var(--head)"><h2 data-t="services.title"></h2><p data-t="services.sub"></p><div class="grid" id="serv"></div></section>
+<section id="about"><h2 data-t="about.title"></h2><p data-t="about.story1"></p><p data-t="about.story2"></p><div class="grid" id="vals"></div></section>
+<section id="contact" class="dark"><h2 data-t="form.title"></h2><p data-t="form.sub"></p>
+<form id="f"><input name="n" required minlength="2" data-p="form.name"><input name="p" type="tel" required pattern="\+?[0-9][0-9 ().\-]{5,}" data-p="form.phone">
+<select name="k"></select><input name="c" data-p="form.city"><button class="gold" data-t="form.send"></button></form></section>
+<footer><strong>Immobilier Salma</strong><br><span data-t="footer.tagline"></span><br><bdi dir="ltr">+216 26 607 037</bdi></footer>
+<script>
+const fr = {
+  nav: { home: "Accueil", properties: "Nos biens", services: "Services", about: "À propos", contact: "Contact", menu: "Menu" },
+  hero: {
+    eyebrow: "Agence immobilière",
+    title1: "Votre confiance,",
+    title2: "notre engagement",
+    sub: "Location, vente et gestion immobilière.",
+    call: "Appelez-nous",
+    browse: "Voir nos biens",
+    badge: "Location · Vente · Gestion",
+    scroll: "Découvrir",
+  },
+  properties: {
+    title: "Nos biens",
+    sub: "Une sélection de biens visités et vérifiés par notre équipe.",
+    view: "Voir le bien",
+    all: "Tous nos biens",
+    price: "Prix sur demande",
+    notFoundTitle: "Vous ne trouvez pas votre bonheur ?",
+    notFoundText: "Dites-nous ce que vous cherchez, nous vous proposerons des biens adaptés.",
+    items: [
+      { title: "Villa avec piscine", desc: "Jardin et piscine privée", tag: "Villa" },
+      { title: "Chambre meublée", desc: "Lit double et rangements", tag: "Meublé" },
+      { title: "Salon spacieux", desc: "Canapés et plafond lumineux", tag: "Appartement" },
+    ],
+  },
+  services: {
+    title: "Nos services",
+    sub: "Un seul interlocuteur pour louer, acheter, vendre ou faire gérer votre bien.",
+    more: "En savoir plus",
+    items: [
+      {
+        title: "Location",
+        short: "Trouvez un logement à louer",
+        long: "Nous vous aidons à trouver le logement qui correspond à votre budget et à votre quotidien.",
+        points: ["Biens meublés ou vides", "Visites organisées avec vous", "Accompagnement jusqu'à la remise des clés"],
+      },
+      {
+        title: "Vente",
+        short: "Achetez ou vendez votre bien",
+        long: "Acheteur ou vendeur, nous vous accompagnons à chaque étape de votre projet.",
+        points: ["Mise en valeur de votre bien", "Mise en relation acheteurs et vendeurs", "Suivi jusqu'à la conclusion"],
+      },
+      {
+        title: "Gestion immobilière",
+        short: "Confiez-nous la gestion de votre bien",
+        long: "Gardez l'esprit tranquille : nous nous occupons de votre bien au quotidien.",
+        points: ["Recherche de locataires", "Suivi des loyers", "Suivi et entretien du bien"],
+      },
+    ],
+    stepsTitle: "Comment ça marche",
+    steps: [
+      { title: "Vous nous contactez", text: "Par téléphone ou via le formulaire, dites-nous ce que vous cherchez." },
+      { title: "Nous cherchons pour vous", text: "Nous sélectionnons les biens ou les solutions adaptés à votre besoin." },
+      { title: "Vous décidez", text: "Vous visitez, vous comparez et nous vous accompagnons jusqu'au bout." },
+    ],
+  },
+  about: {
+    title: "À propos",
+    sub: "Une agence à taille humaine, à votre écoute.",
+    storyTitle: "Immobilier Salma",
+    story1: "Immobilier Salma vous accompagne dans vos projets de location, de vente et de gestion immobilière.",
+    story2: "Notre promesse tient en quelques mots : votre confiance, notre engagement. Chaque demande est suivie avec sérieux, du premier appel jusqu'à la remise des clés.",
+    valuesTitle: "Nos valeurs",
+    values: [
+      { title: "Confiance", text: "Des échanges clairs et honnêtes à chaque étape." },
+      { title: "Engagement", text: "Nous suivons votre projet jusqu'au bout." },
+      { title: "Écoute", text: "Votre besoin et votre budget guident notre recherche." },
+    ],
+    cta: "Parlons de votre projet",
+  },
+  contact: {
+    title: "Contact",
+    sub: "Appelez-nous ou envoyez votre demande, nous vous rappelons.",
+    phoneLabel: "Téléphone",
+    callNow: "Appeler maintenant",
+  },
+  form: {
+    title: "Que cherchez-vous ?",
+    sub: "Laissez-nous vos coordonnées, nous vous rappelons.",
+    name: "Nom",
+    phone: "Téléphone",
+    type: "Location ou achat",
+    types: { rent: "Location", buy: "Achat", sell: "Vente", manage: "Gestion immobilière" },
+    city: "Ville et budget",
+    send: "Envoyer la demande",
+    sending: "Envoi…",
+    okTitle: "Demande envoyée",
+    okText: "Merci, votre demande a bien été reçue.",
+    again: "Envoyer une autre demande",
+    error: "L'envoi a échoué. Réessayez ou appelez-nous.",
+    invalid: "Indiquez votre nom et un numéro de téléphone valide.",
+  },
+  footer: { tagline: "Location · Vente · Gestion immobilière", rights: "Tous droits réservés." },
+  notFound: { title: "Page introuvable", text: "Cette page n'existe pas ou a été déplacée.", home: "Retour à l'accueil" },
+};
+
+
+
+const en = {
+  nav: { home: "Home", properties: "Properties", services: "Services", about: "About", contact: "Contact", menu: "Menu" },
+  hero: {
+    eyebrow: "Real estate agency",
+    title1: "Your trust,",
+    title2: "our commitment",
+    sub: "Rentals, sales and property management.",
+    call: "Call us",
+    browse: "View properties",
+    badge: "Rentals · Sales · Management",
+    scroll: "Discover",
+  },
+  properties: {
+    title: "Our properties",
+    sub: "A selection of properties visited and checked by our team.",
+    view: "View property",
+    all: "All properties",
+    price: "Price on request",
+    notFoundTitle: "Can't find what you want?",
+    notFoundText: "Tell us what you are looking for and we will suggest suitable properties.",
+    items: [
+      { title: "Villa with pool", desc: "Garden and private pool", tag: "Villa" },
+      { title: "Furnished bedroom", desc: "Double bed and storage", tag: "Furnished" },
+      { title: "Spacious living room", desc: "Sofas and ceiling lighting", tag: "Apartment" },
+    ],
+  },
+  services: {
+    title: "Our services",
+    sub: "One contact to rent, buy, sell or have your property managed.",
+    more: "Learn more",
+    items: [
+      {
+        title: "Rentals",
+        short: "Find a home to rent",
+        long: "We help you find the home that fits your budget and your daily life.",
+        points: ["Furnished or unfurnished homes", "Visits arranged with you", "Support until you get the keys"],
+      },
+      {
+        title: "Sales",
+        short: "Buy or sell your property",
+        long: "Whether you buy or sell, we support you at every step of your project.",
+        points: ["Showcasing your property", "Connecting buyers and sellers", "Follow-up until the deal is closed"],
+      },
+      {
+        title: "Property management",
+        short: "Let us manage your property",
+        long: "Keep your peace of mind: we look after your property day to day.",
+        points: ["Finding tenants", "Rent follow-up", "Upkeep of the property"],
+      },
+    ],
+    stepsTitle: "How it works",
+    steps: [
+      { title: "You contact us", text: "By phone or through the form, tell us what you are looking for." },
+      { title: "We search for you", text: "We select the properties or solutions that fit your need." },
+      { title: "You decide", text: "You visit, you compare, and we support you all the way." },
+    ],
+  },
+  about: {
+    title: "About",
+    sub: "A people-sized agency that listens to you.",
+    storyTitle: "Immobilier Salma",
+    story1: "Immobilier Salma supports you in your rental, sales and property management projects.",
+    story2: "Our promise fits in a few words: your trust, our commitment. Every request is followed seriously, from the first call until the keys are handed over.",
+    valuesTitle: "Our values",
+    values: [
+      { title: "Trust", text: "Clear and honest exchanges at every step." },
+      { title: "Commitment", text: "We follow your project all the way." },
+      { title: "Listening", text: "Your need and your budget guide our search." },
+    ],
+    cta: "Let's talk about your project",
+  },
+  contact: {
+    title: "Contact",
+    sub: "Call us or send your request and we will call you back.",
+    phoneLabel: "Phone",
+    callNow: "Call now",
+  },
+  form: {
+    title: "What are you looking for?",
+    sub: "Leave us your details and we will call you back.",
+    name: "Name",
+    phone: "Phone",
+    type: "Rent or buy",
+    types: { rent: "Rent", buy: "Buy", sell: "Sell", manage: "Property management" },
+    city: "City and budget",
+    send: "Send request",
+    sending: "Sending…",
+    okTitle: "Request sent",
+    okText: "Thank you, your request has been received.",
+    again: "Send another request",
+    error: "Sending failed. Please try again or call us.",
+    invalid: "Please enter your name and a valid phone number.",
+  },
+  footer: { tagline: "Rentals · Sales · Property management", rights: "All rights reserved." },
+  notFound: { title: "Page not found", text: "This page doesn't exist or has been moved.", home: "Back to home" },
+};
+
+const ar = {
+  nav: { home: "الرئيسية", properties: "عقاراتنا", services: "خدماتنا", about: "من نحن", contact: "اتصل بنا", menu: "القائمة" },
+  hero: {
+    eyebrow: "وكالة عقارية",
+    title1: "ثقتكم",
+    title2: "التزامنا",
+    sub: "كراء وبيع وإدارة العقارات.",
+    call: "اتصلوا بنا",
+    browse: "عرض العقارات",
+    badge: "كراء · بيع · إدارة",
+    scroll: "اكتشفوا",
+  },
+  properties: {
+    title: "عقاراتنا",
+    sub: "مجموعة من العقارات التي زارها فريقنا وتحقق منها.",
+    view: "عرض العقار",
+    all: "كل العقارات",
+    price: "السعر عند الطلب",
+    notFoundTitle: "لم تجدوا ما تبحثون عنه؟",
+    notFoundText: "أخبرونا بما تبحثون عنه وسنقترح عليكم عقارات مناسبة.",
+    items: [
+      { title: "فيلا مع مسبح", desc: "حديقة ومسبح خاص", tag: "فيلا" },
+      { title: "غرفة نوم مفروشة", desc: "سرير مزدوج وخزائن", tag: "مفروش" },
+      { title: "صالون واسع", desc: "أرائك وسقف مضيء", tag: "شقة" },
+    ],
+  },
+  services: {
+    title: "خدماتنا",
+    sub: "جهة واحدة للكراء أو الشراء أو البيع أو إدارة عقاركم.",
+    more: "اعرفوا المزيد",
+    items: [
+      {
+        title: "الكراء",
+        short: "ابحثوا عن مسكن للكراء",
+        long: "نساعدكم على إيجاد المسكن المناسب لميزانيتكم ولحياتكم اليومية.",
+        points: ["مساكن مفروشة أو غير مفروشة", "زيارات ننظمها معكم", "مرافقة حتى تسليم المفاتيح"],
+      },
+      {
+        title: "البيع",
+        short: "اشتروا أو بيعوا عقاركم",
+        long: "سواء كنتم مشترين أو بائعين، نرافقكم في كل مرحلة من مشروعكم.",
+        points: ["إبراز عقاركم", "ربط المشترين بالبائعين", "متابعة حتى إتمام الصفقة"],
+      },
+      {
+        title: "إدارة العقارات",
+        short: "كلّفونا بإدارة عقاركم",
+        long: "اطمئنوا: نحن نهتم بعقاركم يومياً.",
+        points: ["البحث عن مستأجرين", "متابعة معاليم الكراء", "متابعة وصيانة العقار"],
+      },
+    ],
+    stepsTitle: "كيف نعمل",
+    steps: [
+      { title: "تتصلون بنا", text: "عبر الهاتف أو الاستمارة، أخبرونا بما تبحثون عنه." },
+      { title: "نبحث لكم", text: "نختار العقارات أو الحلول المناسبة لحاجتكم." },
+      { title: "أنتم تقررون", text: "تزورون وتقارنون ونرافقكم حتى النهاية." },
+    ],
+  },
+  about: {
+    title: "من نحن",
+    sub: "وكالة قريبة منكم وتصغي إليكم.",
+    storyTitle: "Immobilier Salma",
+    story1: "ترافقكم Immobilier Salma في مشاريع الكراء والبيع وإدارة العقارات.",
+    story2: "وعدنا في كلمات قليلة: ثقتكم التزامنا. نتابع كل طلب بجدية، من أول اتصال حتى تسليم المفاتيح.",
+    valuesTitle: "قيمنا",
+    values: [
+      { title: "الثقة", text: "تواصل واضح وصادق في كل مرحلة." },
+      { title: "الالتزام", text: "نتابع مشروعكم حتى النهاية." },
+      { title: "الإصغاء", text: "حاجتكم وميزانيتكم توجهان بحثنا." },
+    ],
+    cta: "لنتحدث عن مشروعكم",
+  },
+  contact: {
+    title: "اتصل بنا",
+    sub: "اتصلوا بنا أو أرسلوا طلبكم وسنعاود الاتصال بكم.",
+    phoneLabel: "الهاتف",
+    callNow: "اتصلوا الآن",
+  },
+  form: {
+    title: "عمّا تبحثون؟",
+    sub: "اتركوا لنا بياناتكم وسنعاود الاتصال بكم.",
+    name: "الاسم",
+    phone: "رقم الهاتف",
+    type: "كراء أو شراء",
+    types: { rent: "كراء", buy: "شراء", sell: "بيع", manage: "إدارة العقارات" },
+    city: "المدينة والميزانية",
+    send: "إرسال الطلب",
+    sending: "جارٍ الإرسال…",
+    okTitle: "تم إرسال الطلب",
+    okText: "شكراً، لقد استلمنا طلبكم.",
+    again: "إرسال طلب آخر",
+    error: "تعذّر الإرسال. حاولوا مجدداً أو اتصلوا بنا.",
+    invalid: "يرجى إدخال الاسم ورقم هاتف صحيح.",
+  },
+  footer: { tagline: "كراء · بيع · إدارة العقارات", rights: "جميع الحقوق محفوظة." },
+  notFound: { title: "الصفحة غير موجودة", text: "هذه الصفحة غير موجودة أو تم نقلها.", home: "العودة إلى الرئيسية" },
+};
+
+
+const D={fr,en,ar},$=s=>document.querySelector(s);let t=fr;
+const get=k=>k.split('.').reduce((o,p)=>o[p],t);
+const card=(title,text,img)=>`<article class="card">${img?`<img class="photo" src="${img}" alt="">`:''}<h3>${title}</h3><p>${text}</p></article>`;
+function show(l){t=D[l]||fr;l=D[l]?l:'fr';document.documentElement.lang=l;document.documentElement.dir=l=='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=get(e.dataset.t));
+document.querySelectorAll('[data-p]').forEach(e=>{e.placeholder=get(e.dataset.p);e.ariaLabel=e.placeholder});
+document.querySelectorAll('[data-l]').forEach(e=>e.ariaPressed=e.dataset.l==l);
+$('#props').innerHTML=t.properties.items.map((p,i)=>card(p.title,p.desc+'<br><strong>'+t.properties.price+'</strong><br><a class="btn" href="#contact">'+t.properties.view+'</a>',['villa','bedroom','living'][i]+'.jpg')).join('');
+$('#serv').innerHTML=t.services.items.map(s=>card(s.title,s.long+'<br>• '+s.points.join('<br>• '))).join('');
+$('#vals').innerHTML=t.about.values.map(v=>card(v.title,v.text)).join('');
+$('select').innerHTML=`<option value="">${t.form.type}</option>`+Object.values(t.form.types).map(v=>`<option>${v}</option>`).join('');
+try{localStorage.setItem('salma-lang',l)}catch(e){}}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>show(b.dataset.l));
+$('#f').onsubmit=e=>{e.preventDefault();const f=e.target.elements;location.href='https://wa.me/21626607037?text='+encodeURIComponent([f.n.value,f.p.value,f.k.value,f.c.value].filter(Boolean).join('\n'))};
+let l='fr';try{l=localStorage.getItem('salma-lang')||l}catch(e){}show(l);
+</script></body></html>
