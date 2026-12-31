@@ -77,9 +77,8 @@ section{padding:110px 22px 60px}.solid-sec{padding:104px 22px 72px}h1{font-size:
 html:not(.js) header,html:not(.js) #s1,html:not(.js) .h,html:not(.js) .rv{opacity:1;transform:none;filter:none}
 html:not(.js) .stage,html:not(.js) .tour,html:not(.js) #open,html:not(.js) .langs,html:not(.js) #f,html:not(.js) #f+p{display:none}
 .thumbs a{aspect-ratio:1;border-radius:12px;overflow:hidden}
-html:not(.js) #menu{display:none}</style><script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove("js")},5000)</script></head><body>
+html:not(.js) #menu{display:none}header,#s1,.h{opacity:1!important;transform:none!important}</style><script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.siteReady)document.documentElement.classList.remove("js")},5000)</script></head><body>
 <div id="bg"></div><div id="gl"></div>
-<div id="load"><div data-t="ui.loading">Préparation de la visite</div><div><i id="bar"></i></div><div id="num">000%</div></div>
 <header><a class="brand" href="#s1" aria-label="Immobilier Salma"><img src="logo-mark.png" alt=""><div dir="ltr"><b>IMMOBILIER</b><span>SALMA</span></div></a>
 <nav><a href="#houses">Studio S+0</a><a href="#properties" data-t="nav.properties">Nos biens</a><a href="#services" data-t="nav.services">Services</a><a href="#about" data-t="nav.about">À propos</a><a href="#contact" data-t="nav.contact">Contact</a></nav>
 <div class="r"><div class="langs glass"><button data-l="fr" aria-pressed="true">FR</button><button data-l="en" aria-pressed="false">EN</button><button data-l="ar" aria-pressed="false">عربي</button></div><button id="open" class="glass" data-a="ui.colors" aria-label="Couleurs">◐</button><a class="pill glass" href="tel:+21626607037"><span data-t="hero.call">Appelez-nous</span><span class="orb">✆</span></a><button id="menu" class="glass" data-a="nav.menu" aria-expanded="false" aria-label="Menu">☰</button></div></header>
@@ -459,7 +458,6 @@ let l=store.get('salma-lang');show(l||'fr');onScroll();
 
 // the page opens on its own; the 3D is fetched afterwards and never blocks it
 window.siteReady=true;
-function enter(){const o=$('#load');o.style.opacity=0;o.style.pointerEvents='none';setTimeout(()=>o.remove(),600);document.body.classList.add('on')}
-$('#bar').style.width='100%';$('#num').textContent='100%';setTimeout(enter,600);
+document.body.classList.add('on');
 if(!reduce){const js=document.createElement('script');js.src='gravity3d.js';js.onload=()=>{try{G=window.Gravity3D;dispose=G.create(COLORS[theme],()=>{G.control.started=true});onScroll()}catch(e){console.warn('3D unavailable',e)}};setTimeout(()=>document.body.append(js),700)}
 </script></body></html>
