@@ -30,10 +30,12 @@ dialog img{width:100%;height:100%;object-fit:contain;cursor:grab;user-select:non
 .band{display:block;width:100%;height:85vh;object-fit:cover}
 section{padding-block:8rem}
 dialog img{transform-style:preserve-3d}.tools button{min-width:2.5rem}
+#ring{width:100%;height:min(80vh,560px);cursor:grab;touch-action:pan-y}
+#ring{touch-action:none}#bar button{border:1px solid var(--a);margin:.2rem;padding:.3rem .9rem;min-width:2.6rem}
 </style></head><body>
 <nav><b>Jaber Ajmi</b><div><button data-l="fr">FR</button> <button data-l="ar">ع</button> <button data-l="en">EN</button></div>
 <div><button class="c" data-c="" style="--s:#111" aria-label="Black"></button> <button class="c" data-c="ivory" style="--s:#f7f1e6" aria-label="Ivory"></button> <button class="c" data-c="emerald" style="--s:#14594a" aria-label="Emerald"></button> <button class="c" data-c="rose" style="--s:#8d3a50" aria-label="Rose"></button></div></nav>
-<header><div><h1 data-k="title"></h1><p data-k="sub"></p><a class="btn" href="#g0" data-k="see"></a></div><img class="arch" src="p11.jpg" alt="Jaber Ajmi"></header>
+<header><div><h1 data-k="title"></h1><p data-k="sub"></p><a class="btn" href="#g0" data-k="see"></a></div><div style="text-align:center"><canvas id="ring" aria-label="3D jewellery"></canvas><div id="bar"><button data-m="0">Solitaire</button><button data-m="1">Pavé</button><button data-m="2">Trio</button><button data-m="3">Bracelet</button><button id="zi">+</button><button id="zo">−</button></div></div></header>
 <div class="wheel" id="wh"><div id="w"></div></div>
 <main id="main"></main><img class="band" src="p2.jpg" alt="Jaber Ajmi" style="object-fit:contain;background:#eee6e6">
 <footer><h2 data-k="visit"></h2><p data-k="addr"></p><p dir="ltr"><a href="tel:+21676228261">76 228 261</a> / <a href="tel:+21698429285">98 429 285</a></p><p><a href="https://www.instagram.com/bijouterie_jaber_ajmi" target="_blank" rel="noopener">Instagram: bijouterie_jaber_ajmi</a></p></footer>
@@ -72,4 +74,46 @@ wh.onpointerdown=e=>{e.preventDefault();last=e.clientX;wh.setPointerCapture(e.po
 wh.onpointermove=e=>{if(last!==null){a+=(e.clientX-last)*.3;last=e.clientX}};
 wh.onpointerup=wh.onpointercancel=()=>last=null;
 (function loop(){if(last===null&&!still)a+=.12;w.style.transform=`translateZ(-330px) rotateY(${a}deg)`;requestAnimationFrame(loop)})();
-</script></body></html>
+</script><script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+try{
+const R=new THREE.WebGLRenderer({canvas:ring,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;
+const S=new THREE.Scene,C=new THREE.PerspectiveCamera(30,1,.1,100);C.position.set(0,1.6,9);C.lookAt(0,.25,0);
+const E=new THREE.Scene;E.background=new THREE.Color(0x2a2118);
+[[0,8,0,9,9,6],[-8,2,3,3,10,4],[8,1,2,2,10,3],[3,3,8,3,3,5],[-3,-2,-8,8,2,2],[0,-8,0,8,8,.5]].forEach(([x,y,z,w,t,k])=>{const q=new THREE.Mesh(new THREE.PlaneGeometry(w,t),new THREE.MeshBasicMaterial({color:new THREE.Color(k,k*.96,k*.9),side:2}));q.position.set(x,y,z);q.lookAt(0,0,0);E.add(q)});
+S.environment=new THREE.PMREMGenerator(R).fromScene(E,.02).texture;
+const G=new THREE.MeshStandardMaterial({color:0xffc96b,metalness:1,roughness:.14});
+const D=new THREE.MeshStandardMaterial({color:0xffffff,metalness:1,roughness:0,flatShading:true,envMapIntensity:1.8});
+const g=new THREE.Group;S.add(g);const M=[0,1,2,3].map(()=>{const q=new THREE.Group;g.add(q);return q});let t=M[0];
+const add=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);t.add(o);return o};
+const band=add(new THREE.TorusGeometry(1.6,.17,48,180),G,0,-.35,0);band.scale.z=1.5;
+const cyl=(a,b,h,n)=>new THREE.CylinderGeometry(a,b,h,n);
+add(cyl(.4,.24,.3,32),G,0,1.34,0);
+add(cyl(.62,.02,.5,16),D,0,1.75,0);add(cyl(.4,.62,.22,8),D,0,2.11,0);
+for(let i=0;i<6;i++){const a=i*Math.PI/3,c=Math.cos(a),s=Math.sin(a);
+const p=add(cyl(.045,.07,.8,12),G,c*.52,1.72,s*.52);p.rotation.set(s*.35,0,-c*.35);
+add(new THREE.SphereGeometry(.075,16,16),G,c*.64,2.08,s*.64)}
+for(let i=-9;i<=9;i++){if(Math.abs(i)<4)continue;const a=Math.PI/2+i*.1;add(new THREE.OctahedronGeometry(.08,1),D,Math.cos(a)*1.78,Math.sin(a)*1.78-.35,0)}
+const tor=(r,w,y,m)=>add(new THREE.TorusGeometry(r,w,32,160),m,0,y,0);
+const gems=(r,y,z,n,k)=>{for(let i=0;i<n;i++){const q=i/n*Math.PI*2;add(new THREE.OctahedronGeometry(k,1),D,Math.cos(q)*r,Math.sin(q)*r+y,z)}};
+t=M[1];tor(1.6,.24,.2,G).scale.z=2;gems(1.6,.2,.48,80,.07);gems(1.6,.2,-.48,80,.07);gems(1.84,.2,0,90,.08);
+t=M[2];[-.5,0,.5].forEach((z,i)=>{const q=tor(1.6,.13,.2,i==1?new THREE.MeshStandardMaterial({color:0xe9a58a,metalness:1,roughness:.15}):G);q.position.z=z});gems(1.75,.2,0,90,.06);
+t=M[3];tor(1.9,.1,.2,G).position.z=.28;tor(1.9,.1,.2,G).position.z=-.28;gems(1.9,.2,0,44,.17);
+let last=null,auto=true,P=new Map;const dist=()=>{const [a,b]=[...P.values()];return Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)};
+const zoom=f=>{C.zoom=Math.min(3.5,Math.max(.7,C.zoom*f));C.updateProjectionMatrix()};
+const show=i=>M.forEach((q,j)=>q.visible=i==j);show(0);
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>show(+b.dataset.m));
+zi.onclick=()=>zoom(1.25);zo.onclick=()=>zoom(.8);
+ring.onwheel=e=>{e.preventDefault();zoom(e.deltaY<0?1.1:.9)};
+ring.onpointerdown=e=>{auto=false;P.set(e.pointerId,e);ring.setPointerCapture(e.pointerId)};
+ring.onpointermove=e=>{const o=P.get(e.pointerId);if(!o)return;if(P.size>1){const a=dist();P.set(e.pointerId,e);zoom(dist()/(a||1));return}
+g.rotation.y+=(e.clientX-o.clientX)*.01;g.rotation.x+=(e.clientY-o.clientY)*.01;P.set(e.pointerId,e)};
+ring.onpointerup=ring.onpointercancel=e=>P.delete(e.pointerId);
+const size=()=>{R.setSize(ring.clientWidth,ring.clientHeight,false);C.aspect=ring.clientWidth/ring.clientHeight;C.updateProjectionMatrix()};
+size();addEventListener('resize',size);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function loop(){requestAnimationFrame(loop);if(auto&&!still)g.rotation.y+=.006;R.render(S,C)})();
+}catch(e){ring.hidden=bar.hidden=true}
+</script>
+</body></html>
